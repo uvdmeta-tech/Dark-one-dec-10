@@ -1,0 +1,1523 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090609">
+<title>A Crimson Midnight — For Ashi 🥀</title>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+
+:root{
+--gold:#e0b56f;
+--light:#ffe4b1;
+--cream:#f1dfcd;
+}
+
+html,body{
+min-height:100%;
+background:#0b0709;
+color:var(--cream);
+font-family:Georgia,serif;
+overflow-x:hidden;
+}
+
+body{
+background:
+radial-gradient(ellipse at 50% 15%,#52221d44,transparent 55%),
+linear-gradient(145deg,#090608,#251310 55%,#090608);
+}
+
+button{font-family:Georgia,serif;cursor:pointer}
+
+/* PARTICLES */
+
+#sky{
+position:fixed;
+inset:0;
+overflow:hidden;
+pointer-events:none;
+z-index:1;
+}
+
+.particle{
+position:absolute;
+bottom:-30px;
+animation:floatUp linear forwards;
+opacity:0;
+text-shadow:0 0 12px #e5b56d;
+}
+
+@keyframes floatUp{
+0%{transform:translateY(0) rotate(0);opacity:0}
+15%{opacity:.8}
+80%{opacity:.7}
+100%{transform:translateY(-115vh) rotate(360deg);opacity:0}
+}
+
+/* AMBIENT FOG */
+
+.fog{
+position:fixed;
+width:180%;
+height:40vh;
+left:-40%;
+border-radius:50%;
+background:radial-gradient(ellipse,#c1a18b16,transparent 65%);
+filter:blur(40px);
+pointer-events:none;
+z-index:2;
+animation:fogMove 20s ease-in-out infinite alternate;
+}
+
+.fog.one{top:30%}
+.fog.two{top:65%;animation-delay:-8s}
+
+@keyframes fogMove{
+from{transform:translateX(-12%)}
+to{transform:translateX(15%)}
+}
+
+/* BLACK MIST TRANSITION */
+
+#transitionFog{
+position:fixed;
+inset:0;
+z-index:50;
+pointer-events:none;
+opacity:0;
+visibility:hidden;
+background:
+radial-gradient(ellipse at 50% 50%,
+#302222 0%,#100c0e 55%,#030204 100%);
+}
+
+#transitionFog:before,
+#transitionFog:after{
+content:"";
+position:absolute;
+width:180%;
+height:65%;
+left:-40%;
+border-radius:50%;
+background:radial-gradient(ellipse,#6d55504d,transparent 68%);
+filter:blur(35px);
+}
+
+#transitionFog:before{top:5%}
+#transitionFog:after{
+bottom:0;
+background:radial-gradient(ellipse,#090608 0%,#49352d44 40%,transparent 70%);
+}
+
+#transitionFog.swiping{
+visibility:visible;
+animation:fogSwipe .9s ease both;
+}
+
+@keyframes fogSwipe{
+0%{opacity:0;transform:scale(1)}
+30%{opacity:1;transform:scale(1.08)}
+65%{opacity:1;transform:scale(1.04)}
+100%{opacity:0;transform:scale(1)}
+}
+
+/* PURPLE LILY GARDEN TRANSITION */
+
+#gardenReveal{
+position:fixed;
+inset:0;
+z-index:55;
+opacity:0;
+visibility:hidden;
+pointer-events:none;
+overflow:hidden;
+
+background:
+linear-gradient(to bottom,
+rgba(8,4,13,.24),
+rgba(8,4,13,.34) 60%,
+rgba(5,3,8,.78)),
+url("lily-garden.jpg") center center/cover no-repeat;
+transform:scale(1.08);
+}
+
+#gardenReveal.show{
+visibility:visible;
+animation:gardenMagic 5s ease-in-out forwards;
+}
+
+@keyframes gardenMagic{
+0%{
+opacity:0;
+transform:scale(1.13);
+filter:blur(12px);
+}
+12%{
+opacity:.92;
+transform:scale(1.04);
+filter:blur(1px);
+}
+82%{
+opacity:.92;
+transform:scale(1);
+filter:blur(0);
+}
+100%{
+opacity:0;
+transform:scale(.96);
+filter:blur(10px);
+}
+}
+
+#gardenReveal:after{
+content:"";
+position:absolute;
+inset:0;
+background:linear-gradient(
+90deg,#08040c66,transparent,#08040c66
+);
+}
+
+/* INTRO */
+
+#intro{
+position:relative;
+z-index:3;
+min-height:100svh;
+display:flex;
+align-items:center;
+justify-content:center;
+padding:22px;
+text-align:center;
+}
+
+.introCard{
+width:min(100%,470px);
+padding:48px 23px;
+border:1px solid #d2a45b77;
+border-radius:220px 220px 16px 16px;
+background:linear-gradient(145deg,#39201c,#160d0e 80%);
+box-shadow:0 0 70px #9e603022,inset 0 0 45px #d4a45a12;
+animation:appear 1.8s ease both;
+}
+
+@keyframes appear{
+from{opacity:0;transform:translateY(35px) scale(.95);filter:blur(8px)}
+to{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}
+}
+
+.crown{
+font-size:49px;
+color:var(--gold);
+filter:drop-shadow(0 0 15px #d6a24f);
+animation:crownFloat 4s ease-in-out infinite;
+}
+
+@keyframes crownFloat{
+50%{transform:translateY(-10px) rotate(3deg)}
+}
+
+.kicker{
+color:var(--gold);
+letter-spacing:5px;
+font-size:10px;
+margin:24px 0;
+}
+
+h1{
+font-size:clamp(42px,11vw,66px);
+font-weight:normal;
+color:var(--light);
+text-shadow:0 0 28px #d7a45270;
+}
+
+.rule,.ornament{
+color:#b58b5b;
+letter-spacing:8px;
+margin:20px 0;
+}
+
+.introCard p{
+font-style:italic;
+line-height:1.9;
+color:#d9bd9f;
+font-size:15px;
+}
+
+.introRose{
+font-size:62px;
+margin:25px;
+filter:drop-shadow(0 0 15px #9b2a43);
+animation:roseFloat 4s ease-in-out infinite;
+}
+
+@keyframes roseFloat{
+50%{transform:rotate(8deg) scale(1.1)}
+}
+
+.goldBtn{
+border:1px solid var(--gold);
+border-radius:40px;
+padding:13px 23px;
+color:#f7dfb4;
+background:linear-gradient(135deg,#613226,#2b1717);
+box-shadow:0 0 20px #c1934725;
+letter-spacing:1px;
+transition:.3s;
+}
+
+.goldBtn:hover{
+transform:translateY(-3px);
+box-shadow:0 0 27px #d4a45b70;
+}
+
+.introCard .goldBtn{margin-top:30px}
+
+/* MUSIC */
+
+#musicToggle{
+position:fixed;
+z-index:60;
+right:12px;
+top:13px;
+border:1px solid var(--gold);
+background:#241411ed;
+color:var(--light);
+border-radius:30px;
+padding:10px 15px;
+}
+
+#musicPanel{
+display:none;
+position:fixed;
+z-index:61;
+top:60px;
+right:10px;
+width:min(310px,calc(100% - 20px));
+padding:13px;
+border:1px solid var(--gold);
+border-radius:13px;
+background:#241411;
+box-shadow:0 10px 35px #000;
+}
+
+#musicPanel iframe{
+width:100%;
+height:170px;
+border:0;
+border-radius:8px;
+}
+
+#musicPanel p{
+color:var(--light);
+font-size:12px;
+margin-bottom:10px;
+}
+
+#musicPanel button{
+display:block;
+margin:10px auto 0;
+}
+
+/* BOOK */
+
+#book{
+display:none;
+position:relative;
+z-index:3;
+min-height:100svh;
+padding:75px 15px 30px;
+}
+
+.topbar{
+max-width:560px;
+margin:0 auto 17px;
+display:flex;
+justify-content:space-between;
+color:var(--gold);
+letter-spacing:2px;
+font-size:11px;
+}
+
+.progress{
+height:2px;
+max-width:560px;
+margin:auto;
+background:#ffffff1a;
+}
+
+.progress span{
+height:100%;
+display:block;
+background:var(--gold);
+box-shadow:0 0 10px var(--gold);
+width:10%;
+transition:width .5s;
+}
+
+#viewport{
+width:100%;
+max-width:560px;
+margin:25px auto 0;
+overflow:hidden;
+touch-action:pan-y;
+}
+
+.page{
+display:none;
+min-height:67svh;
+padding:38px 22px;
+position:relative;
+overflow:hidden;
+text-align:center;
+align-items:center;
+justify-content:center;
+flex-direction:column;
+border:1px solid #b38b5555;
+border-radius:7px;
+background:
+radial-gradient(ellipse at 50% 0%,#743c312d,transparent 60%),
+linear-gradient(155deg,#2b1715f5,#160d0efc 65%,#251210);
+box-shadow:0 15px 65px #0009,inset 0 0 40px #b58b4610;
+}
+
+.page.active{
+display:flex;
+animation:slideIn .7s cubic-bezier(.2,.7,.2,1) both;
+}
+
+@keyframes slideIn{
+from{opacity:0;transform:translateX(55px) scale(.97);filter:blur(5px)}
+to{opacity:1;transform:translateX(0) scale(1);filter:blur(0)}
+}
+
+.page:before,.page:after{
+position:absolute;
+color:#d5a75c77;
+font-size:25px;
+content:"✧";
+}
+
+.page:before{top:13px;left:17px}
+.page:after{bottom:13px;right:17px}
+
+.page h2{
+font-size:clamp(29px,8vw,43px);
+font-weight:normal;
+line-height:1.35;
+color:var(--light);
+text-shadow:0 0 20px #c3914844;
+margin-bottom:20px;
+}
+
+.page p{
+font-size:15px;
+line-height:2;
+max-width:430px;
+color:#e0c9b4;
+margin:9px auto;
+}
+
+.flower{
+font-size:57px;
+margin:5px 0 22px;
+filter:drop-shadow(0 0 14px #8b3540);
+animation:roseFloat 4s infinite;
+}
+
+.note{
+color:#c89b64!important;
+font-style:italic;
+font-size:13px!important;
+margin-top:22px!important;
+}
+
+.quote{
+font-size:20px!important;
+font-style:italic;
+color:var(--light)!important;
+margin:22px auto!important;
+}
+
+.letter{
+width:100%;
+max-width:430px;
+text-align:left;
+border-left:2px solid var(--gold);
+padding:16px 17px;
+background:#00000025;
+}
+
+.letter p{font-size:14px}
+
+.secret{
+display:none;
+width:100%;
+margin-top:20px;
+padding:20px;
+border:1px solid #c69b5b77;
+background:#120b0c;
+animation:appear .8s ease;
+}
+
+.secret p{color:var(--light)}
+
+.navigation{
+max-width:560px;
+display:flex;
+justify-content:space-between;
+gap:12px;
+margin:20px auto;
+}
+
+.navigation button{flex:1}
+
+.hint{
+text-align:center;
+color:#a98c75;
+font-size:11px;
+letter-spacing:2px;
+margin:15px;
+}
+
+/* FINAL MOON */
+
+.moonScene{
+width:100%;
+padding:10px 0 20px;
+position:relative;
+overflow:hidden;
+}
+
+.moon{
+width:125px;
+height:125px;
+border-radius:50%;
+margin:0 auto 25px;
+position:relative;
+background:
+radial-gradient(circle at 35% 35%,
+#fff8dc,#f3dca9 45%,#c5a36e 78%,#8a6a50);
+box-shadow:
+0 0 25px #f4dcad99,
+0 0 70px #f1d29d55,
+0 0 130px #e5bb6b33;
+animation:moonRise 3s cubic-bezier(.2,.7,.2,1) both;
+}
+
+.moon:before{
+content:"";
+position:absolute;
+width:115px;
+height:115px;
+border-radius:50%;
+background:#100a0d;
+left:29px;
+top:-12px;
+}
+
+@keyframes moonRise{
+from{opacity:0;transform:translateY(100px) scale(.55)}
+to{opacity:1;transform:translateY(0) scale(1)}
+}
+
+.moonMessage{
+opacity:0;
+animation:messageAppear 2s ease 2s forwards;
+}
+
+@keyframes messageAppear{
+from{opacity:0;transform:translateY(18px);filter:blur(8px)}
+to{opacity:1;transform:translateY(0);filter:blur(0)}
+}
+
+.moonMessage h2{
+font-size:clamp(28px,8vw,42px);
+color:#ffe5b1;
+text-shadow:0 0 25px #e3bb75;
+}
+
+.signature{
+font-size:23px!important;
+color:#e8bd7b!important;
+font-style:italic;
+margin-top:22px!important;
+letter-spacing:1px;
+}
+
+.finalHeart{
+font-size:65px;
+color:#a93248;
+text-shadow:0 0 25px #a9324888;
+animation:heartBeat 2s infinite;
+}
+
+@keyframes heartBeat{
+0%,100%{transform:scale(1)}
+50%{transform:scale(1.17)}
+}
+
+/* FIREWORKS */
+
+#fireworks{
+position:fixed;
+inset:0;
+width:100%;
+height:100%;
+pointer-events:none;
+z-index:45;
+display:none;
+}
+
+#fireworks.show{display:block}
+
+@media(max-width:390px){
+.page{padding:35px 15px;min-height:68svh}
+.page p{font-size:14px}
+}
+</style>
+</head>
+
+<body>
+
+<div id="sky"></div>
+<div class="fog one"></div>
+<div class="fog two"></div>
+
+<div id="transitionFog"></div>
+<div id="gardenReveal"></div>
+
+<canvas id="fireworks"></canvas>
+
+<!-- MUSIC PLAYER -->
+
+<button id="musicToggle" onclick="toggleMusic()">♫ Music</button>
+
+<div id="musicPanel">
+<p>🥀 A melody for my little lily</p>
+<iframe
+src="https://www.youtube-nocookie.com/embed/GmxkNB-QihI?rel=0"
+title="A song for Ashi"
+allow="autoplay; encrypted-media; picture-in-picture"
+allowfullscreen>
+</iframe>
+<button class="goldBtn" onclick="toggleMusic()">Hide player</button>
+</div>
+
+<!-- INTRO -->
+
+<section id="intro">
+<div class="introCard">
+
+<div class="crown">♛</div>
+
+<div class="kicker">
+A SECRET WORLD • JUST FOR YOU
+</div>
+
+<h1>Ashi</h1>
+
+<div class="rule">──── ❦ ────</div>
+
+<div class="introRose">🥀</div>
+
+<p>
+Some stories are written in daylight.<br>
+Ours deserves a little midnight magic.
+</p>
+
+<p style="margin-top:15px;color:#d7a65f">
+My Little Lily ♡
+</p>
+
+<button class="goldBtn" onclick="startCard()">
+Enter My Midnight Garden ♡
+</button>
+
+</div>
+</section>
+
+<!-- MAIN BOOK -->
+
+<section id="book">
+
+<div class="topbar">
+<span>A CRIMSON MIDNIGHT</span>
+<span id="counter">01 / 12</span>
+</div>
+
+<div class="progress">
+<span id="bar"></span>
+</div>
+
+<div id="viewport">
+
+<!-- PAGE 1 -->
+
+<article class="page active">
+
+<div class="flower">🥀</div>
+
+<h2>Welcome to My<br>Midnight Fairytale</h2>
+
+<div class="ornament">✧ ── ❦ ── ✧</div>
+
+<p>
+My beautiful girl, tonight the world can be quiet for a moment.
+</p>
+
+<p>
+No rush, no noise, no expectations.
+Just a little universe of flowers,
+candlelight and words meant for you.
+</p>
+
+<p class="quote">
+"Somewhere between the moonlight
+and my thoughts, there you are."
+</p>
+
+<p class="note">
+A world made with affection — for Ashi.
+</p>
+
+</article>
+
+<!-- PAGE 2 -->
+
+<article class="page">
+
+<div class="flower">🌹</div>
+
+<h2>The Beauty of Darkness</h2>
+
+<div class="ornament">──── ❦ ────</div>
+
+<p>
+I think there's something beautiful about a dark garden.
+</p>
+
+<p>
+The roses still bloom, the lilies still dance in the breeze,
+and even the moon finds a way to make everything glow.
+</p>
+
+<p>
+Maybe that's why I love the thought
+of a purple lily under midnight skies.
+</p>
+
+<p class="quote">
+"Even the darkest garden
+knows how to grow something beautiful."
+</p>
+
+</article>
+
+<!-- PAGE 3 -->
+
+<article class="page">
+
+<div class="flower">🖤</div>
+
+<h2>My Favourite Distraction</h2>
+
+<div class="ornament">✧ ── ♡ ── ✧</div>
+
+<p>
+You have absolutely no idea
+how distracting you can be.
+</p>
+
+<p>
+One little smile, one silly expression,
+one unexpected message...
+and suddenly my serious thoughts
+have completely forgotten their job.
+</p>
+
+<p>
+And don't even get me started
+on that mischievous little laugh.
+</p>
+
+<p class="quote">
+"You're trouble dressed in the prettiest smile."
+</p>
+
+<p class="note">
+Yes, princess. You are guilty. 😌
+</p>
+
+</article>
+
+<!-- PAGE 4 -->
+
+<article class="page">
+
+<div class="flower">🕯️</div>
+
+<h2>If I Were a Poet</h2>
+
+<div class="ornament">──── ❦ ────</div>
+
+<p>
+I'd borrow the colour of burgundy roses,
+the softness of velvet,
+the glow of a thousand candles,
+and the silence of a midnight sky.
+</p>
+
+<p>
+I'd use every beautiful word
+I could ever find...
+</p>
+
+<p>
+And somehow, even then,
+I'd still struggle to describe you.
+</p>
+
+<p class="quote">
+"Some beauties are felt
+long before they are described."
+</p>
+
+</article>
+
+<!-- PAGE 5 -->
+
+<article class="page">
+
+<div class="flower">💜</div>
+
+<h2>My Purple Lily</h2>
+
+<div class="ornament">✧ ── ❦ ── ✧</div>
+
+<p>
+A purple lily doesn't need
+to compete with every flower
+in the garden.
+</p>
+
+<p>
+It simply blooms in its own way.
+Quietly, beautifully, unapologetically.
+</p>
+
+<p>
+And I hope you remember that too.
+You never need to become someone else
+to be wonderful.
+</p>
+
+<p class="quote">
+"Bloom as yourself, my little lily.
+That's the beauty I admire."
+</p>
+
+</article>
+
+<!-- PAGE 6 -->
+
+<article class="page">
+
+<div class="flower">🦋</div>
+
+<h2>The Little Things</h2>
+
+<div class="ornament">──── ❦ ────</div>
+
+<p>
+I like your random thoughts,
+your silly jokes,
+your playful teasing,
+your dramatic expressions,
+and the way your personality
+fills even an ordinary conversation.
+</p>
+
+<p>
+I like the little details
+that make you unmistakably you.
+</p>
+
+<p class="quote">
+"I wouldn't want a different version
+of the girl who makes me smile."
+</p>
+
+</article>
+
+<!-- PAGE 7 -->
+
+<article class="page">
+
+<div class="flower">🥀</div>
+
+<h2>Beyond Tonight</h2>
+
+<div class="ornament">✧ ── ♡ ── ✧</div>
+
+<p>
+I don't want to be someone
+who only dreams about beautiful moments.
+</p>
+
+<p>
+I want to become someone
+who knows how to nurture them,
+through patience, understanding,
+effort and consistency.
+</p>
+
+<p>
+I don't only think about today.
+I hope to build something beautiful
+that tomorrow can remember too.
+</p>
+
+<p class="quote">
+"Not only a chapter in the present,
+but a story worth writing in the future."
+</p>
+
+</article>
+
+<!-- PAGE 8 -->
+
+<article class="page">
+
+<div class="flower">🌙</div>
+
+<h2>Under the Same Moon</h2>
+
+<div class="ornament">──── ❦ ────</div>
+
+<p>
+Some nights are quiet,
+some days are chaotic,
+and sometimes words aren't enough.
+</p>
+
+<p>
+But care should never be
+just a beautiful sentence.
+It should live in the way we listen,
+understand and show up.
+</p>
+
+<p class="quote">
+"Even when the world grows quiet,
+kindness should never disappear."
+</p>
+
+</article>
+
+<!-- PAGE 9 -->
+
+<article class="page">
+
+<div class="flower">🐈‍⬛</div>
+
+<h2>Excuse Me, Your Highness</h2>
+
+<div class="ornament">✧ ── ♡ ── ✧</div>
+
+<p>
+I have a tiny royal complaint.
+</p>
+
+<p>
+How is it possible that someone
+can be so pretty,
+so adorably stubborn,
+and so unbelievably good
+at stealing attention?
+</p>
+
+<p>
+Is there a royal law against
+being this distracting?
+Because there should be.
+</p>
+
+<p class="quote">
+"One look from you,
+and the knight forgets his speech."
+</p>
+
+<p class="note">
+Your Majesty, please behave. 😂
+</p>
+
+</article>
+
+<!-- PAGE 10 -->
+
+<article class="page">
+
+<div class="flower">💌</div>
+
+<h2>A Letter in Velvet</h2>
+
+<div class="ornament">──── ❦ ────</div>
+
+<div class="letter">
+
+<p>My little lily,</p>
+
+<p>
+If I could leave something
+beside your window tonight,
+it would be a little note
+reminding you how wonderful
+it is that you exist.
+</p>
+
+<p>
+I hope you laugh without holding back,
+feel appreciated without asking,
+and find reasons to be proud
+of the person you are becoming.
+</p>
+
+<p>
+I cannot promise to understand
+every little thing perfectly,
+but I can promise to keep learning,
+keep listening and keep trying.
+</p>
+
+<p>
+You deserve tenderness
+that is patient and genuine.
+</p>
+
+<p style="color:#e0b56f">Always with affection,</p>
+
+<p style="color:#e0b56f">— uv ♡</p>
+
+</div>
+</article>
+
+<!-- PAGE 11 -->
+
+<article class="page">
+
+<div class="flower">🔐</div>
+
+<h2>A Secret Just for You</h2>
+
+<div class="ornament">✧ ── ❦ ── ✧</div>
+
+<p>
+Behind this little golden seal
+is something I wanted you to read.
+</p>
+
+<button class="goldBtn" onclick="revealSecret(this)">
+Unseal Your Little Surprise ♡
+</button>
+
+<div class="secret">
+
+<p>
+My favourite part of this little world
+isn't the roses, the castles,
+the candles or the moonlight.
+</p>
+
+<p>
+It's the thought of you smiling
+while reading these words.
+</p>
+
+<p class="quote">
+"If this little corner of the world
+makes you smile, then it has
+already become magical."
+</p>
+
+</div>
+
+</article>
+
+<!-- PAGE 12: FINAL MOON -->
+
+<article class="page" id="finalPage">
+
+<div class="moonScene">
+
+<div class="moon"></div>
+
+<div class="moonMessage">
+
+<h2>You Are Beautiful,</h2>
+
+<h2>My Princess. ♡</h2>
+
+<div class="ornament">✧ ── 🌙 ── ✧</div>
+
+<p>
+Not only beneath the moonlight,
+not only in the prettiest moments,
+but in every little way
+that makes you who you are.
+</p>
+
+<p class="quote">
+"If the moon could leave you a message,
+it would remind you how beautiful
+you are, even on the days
+you forget to see it."
+</p>
+
+<p class="signature">
+Forever your UV's princess. ♡
+</p>
+
+<div class="finalHeart">♥</div>
+
+<p class="note">
+A thousand little fireworks for you, Ashi.
+</p>
+
+<button class="goldBtn" onclick="restart()">
+↻ Read Our Story Again ♡
+</button>
+
+</div>
+</div>
+
+</article>
+
+</div>
+
+<!-- NAVIGATION -->
+
+<div class="navigation">
+
+<button class="goldBtn" id="prev" onclick="changePage(-1)">
+← Back
+</button>
+
+<button class="goldBtn" id="next" onclick="changePage(1)">
+Next →
+</button>
+
+</div>
+
+<div class="hint">
+SWIPE LEFT OR RIGHT TO TURN THE PAGE
+</div>
+
+</section>
+
+<script>
+
+/* PAGE SYSTEM */
+
+const pages=[...document.querySelectorAll(".page")];
+const total=pages.length;
+
+let current=0;
+let changing=false;
+
+function startCard(){
+document.getElementById("intro").style.display="none";
+document.getElementById("book").style.display="block";
+update();
+window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function update(){
+
+pages.forEach((p,i)=>{
+p.classList.toggle("active",i===current);
+});
+
+document.getElementById("counter").textContent=
+String(current+1).padStart(2,"0")+
+" / "+
+String(total).padStart(2,"0");
+
+document.getElementById("bar").style.width=
+((current+1)/total*100)+"%";
+
+document.getElementById("prev").style.visibility=
+current===0?"hidden":"visible";
+
+document.getElementById("next").style.visibility=
+current===total-1?"hidden":"visible";
+
+if(current===total-1){
+startFireworks();
+}else{
+stopFireworks();
+}
+}
+
+/* GARDEN + FOG TRANSITION */
+
+function changePage(dir){
+
+if(changing)return;
+
+const next=Math.max(0,Math.min(total-1,current+dir));
+
+if(next===current)return;
+
+changing=true;
+
+const garden=document.getElementById("gardenReveal");
+const fog=document.getElementById("transitionFog");
+
+garden.classList.remove("show");
+fog.classList.remove("swiping");
+
+void garden.offsetWidth;
+void fog.offsetWidth;
+
+garden.classList.add("show");
+fog.classList.add("swiping");
+
+setTimeout(()=>{
+
+pages[current].classList.remove("active");
+
+current=next;
+
+update();
+
+window.scrollTo({
+top:0,
+behavior:"smooth"
+});
+
+},650);
+
+setTimeout(()=>{
+
+garden.classList.remove("show");
+fog.classList.remove("swiping");
+
+changing=false;
+
+},5000);
+}
+
+/* TOUCH SWIPE */
+
+let startX=0;
+let startY=0;
+
+const viewport=document.getElementById("viewport");
+
+viewport.addEventListener("touchstart",e=>{
+
+startX=e.changedTouches[0].screenX;
+startY=e.changedTouches[0].screenY;
+
+},{passive:true});
+
+viewport.addEventListener("touchend",e=>{
+
+const dx=e.changedTouches[0].screenX-startX;
+const dy=e.changedTouches[0].screenY-startY;
+
+if(Math.abs(dx)>55 && Math.abs(dx)>Math.abs(dy)*1.25){
+
+changePage(dx<0?1:-1);
+
+}
+
+},{passive:true});
+
+/* SECRET LETTER */
+
+function revealSecret(btn){
+
+const secret=btn.nextElementSibling;
+
+secret.style.display="block";
+btn.style.display="none";
+
+}
+
+/* MUSIC PLAYER */
+
+function toggleMusic(){
+
+const panel=document.getElementById("musicPanel");
+
+panel.style.display=
+panel.style.display==="block"?"none":"block";
+
+}
+
+/* FLOATING PETALS */
+
+const symbols=["✧","❀","♡","🥀","✦","·","🦋"];
+
+function makeParticle(){
+
+const p=document.createElement("span");
+
+p.className="particle";
+
+p.textContent=
+symbols[Math.floor(Math.random()*symbols.length)];
+
+p.style.left=Math.random()*100+"%";
+
+p.style.fontSize=(10+Math.random()*18)+"px";
+
+p.style.animationDuration=(10+Math.random()*15)+"s";
+
+p.style.animationDelay=Math.random()*2+"s";
+
+document.getElementById("sky").appendChild(p);
+
+setTimeout(()=>p.remove(),28000);
+
+}
+
+setInterval(makeParticle,400);
+
+/* FIREWORKS ENGINE */
+
+const canvas=document.getElementById("fireworks");
+const ctx=canvas.getContext("2d");
+
+let rockets=[];
+let sparks=[];
+let fireworksAnimation=null;
+let fireworksStarted=false;
+let lastFirework=0;
+
+function resizeCanvas(){
+
+canvas.width=window.innerWidth*devicePixelRatio;
+canvas.height=window.innerHeight*devicePixelRatio;
+
+ctx.setTransform(
+devicePixelRatio,0,0,devicePixelRatio,0,0
+);
+
+}
+
+window.addEventListener("resize",resizeCanvas);
+
+resizeCanvas();
+
+function launchRocket(){
+
+const x=50+Math.random()*(window.innerWidth-100);
+
+const targetY=70+Math.random()*(window.innerHeight*.48);
+
+rockets.push({
+
+x:x,
+y:window.innerHeight+10,
+targetY:targetY,
+speed:5+Math.random()*3,
+
+color:[
+"#f5cf83",
+"#d94b68",
+"#b58af0",
+"#fff0c8"
+][Math.floor(Math.random()*4)]
+
+});
+
+}
+
+function explode(x,y,color){
+
+const count=65+Math.floor(Math.random()*35);
+
+for(let i=0;i<count;i++){
+
+const angle=Math.random()*Math.PI*2;
+const speed=1+Math.random()*5;
+
+sparks.push({
+
+x:x,
+y:y,
+
+vx:Math.cos(angle)*speed,
+vy:Math.sin(angle)*speed,
+
+life:60+Math.random()*35,
+max:95,
+
+color:color,
+size:1+Math.random()*2.5
+
+});
+
+}
+
+}
+
+function animateFireworks(time){
+
+ctx.clearRect(
+0,0,
+window.innerWidth,
+window.innerHeight
+);
+
+if(time-lastFirework>480){
+
+launchRocket();
+
+if(Math.random()>.5)launchRocket();
+
+lastFirework=time;
+
+}
+
+rockets.forEach((r,i)=>{
+
+r.y-=r.speed;
+
+ctx.beginPath();
+
+ctx.arc(r.x,r.y,2.5,0,Math.PI*2);
+
+ctx.fillStyle=r.color;
+ctx.shadowBlur=15;
+ctx.shadowColor=r.color;
+
+ctx.fill();
+
+if(r.y<=r.targetY){
+
+explode(r.x,r.y,r.color);
+
+rockets.splice(i,1);
+
+}
+
+});
+
+sparks.forEach((s,i)=>{
+
+s.x+=s.vx;
+s.y+=s.vy;
+
+s.vy+=.035;
+
+s.vx*=.99;
+s.vy*=.99;
+
+s.life--;
+
+ctx.globalAlpha=Math.max(0,s.life/s.max);
+
+ctx.beginPath();
+
+ctx.arc(s.x,s.y,s.size,0,Math.PI*2);
+
+ctx.fillStyle=s.color;
+ctx.shadowBlur=12;
+ctx.shadowColor=s.color;
+
+ctx.fill();
+
+if(s.life<=0){
+
+sparks.splice(i,1);
+
+}
+
+});
+
+ctx.globalAlpha=1;
+ctx.shadowBlur=0;
+
+fireworksAnimation=
+requestAnimationFrame(animateFireworks);
+
+}
+
+function startFireworks(){
+
+if(fireworksStarted)return;
+
+fireworksStarted=true;
+
+canvas.classList.add("show");
+
+lastFirework=0;
+
+fireworksAnimation=
+requestAnimationFrame(animateFireworks);
+
+}
+
+function stopFireworks(){
+
+if(!fireworksStarted)return;
+
+fireworksStarted=false;
+
+cancelAnimationFrame(fireworksAnimation);
+
+ctx.clearRect(
+0,0,
+window.innerWidth,
+window.innerHeight
+);
+
+canvas.classList.remove("show");
+
+rockets=[];
+sparks=[];
+
+}
+
+/* READ THE STORY AGAIN */
+
+function restart(){
+
+stopFireworks();
+
+current=0;
+
+update();
+
+window.scrollTo({
+top:0,
+behavior:"smooth"
+});
+
+}
+
+/* KEYBOARD NAVIGATION */
+
+document.addEventListener("keydown",e=>{
+
+if(document.getElementById("book").style.display==="block"){
+
+if(e.key==="ArrowRight")changePage(1);
+
+if(e.key==="ArrowLeft")changePage(-1);
+
+}
+
+});
+
+</script>
+
+</body>
+</html>
